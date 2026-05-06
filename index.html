@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shanghai Inn | Authentic Chinese Cuisine · Beatrice, NE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+–ink:       #1C0A00;
+–deep-red:  #8B1A1A;
+–red:       #B22222;
+–lantern:   #D4542A;
+–gold:      #C8922A;
+–warm-gold: #E6B84A;
+–paper:     #FDF6E8;
+–cream:     #FAF0D7;
+–tan:       #E8D5B0;
+–text:      #3A1A08;
+–muted:     #7A5030;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–paper);
+color: var(–text);
+font-family: ‘Lato’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed; top:0; left:0; right:0; z-index:100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 18px 52px;
+background: rgba(28,10,0,0.93);
+backdrop-filter: blur(6px);
+border-bottom: 1px solid rgba(200,146,42,0.2);
+}
+.nav-logo {
+display: flex; flex-direction: column; gap: 0;
+text-decoration: none;
+}
+.nav-logo-zh {
+font-family: ‘Ma Shan Zheng’, cursive;
+font-size: 1.4rem; color: var(–warm-gold); line-height: 1;
+letter-spacing: 0.1em;
+}
+.nav-logo-en {
+font-family: ‘Noto Serif’, serif;
+font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: rgba(250,240,215,0.55); font-weight: 400;
+}
+.nav-links { display:flex; gap:34px; list-style:none; }
+.nav-links a {
+text-decoration:none; color:rgba(250,240,215,0.7);
+font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:400;
+transition: color 0.3s;
+}
+.nav-links a:hover { color: var(–warm-gold); }
+.nav-order {
+padding: 10px 24px;
+background: var(–deep-red);
+color: var(–paper) !important;
+border: none !important;
+font-weight: 700 !important;
+letter-spacing: 0.12em !important;
+transition: background 0.3s !important;
+}
+.nav-order:hover { background: var(–lantern) !important; color: var(–paper) !important; }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex; align-items: center; justify-content: center;
+position: relative; overflow: hidden; text-align: center;
+}
+.hero-bg {
+position: absolute; inset: 0;
+background:
+radial-gradient(ellipse at 30% 50%, rgba(139,26,26,0.35) 0%, transparent 55%),
+radial-gradient(ellipse at 75% 30%, rgba(200,146,42,0.15) 0%, transparent 45%),
+linear-gradient(160deg, #1C0A00 0%, #2E0E00 35%, #3A1500 65%, #1C0A00 100%);
+}
+
+/* Decorative lantern circles */
+.lantern-left, .lantern-right {
+position: absolute; top: 8%;
+width: 44px; height: 80px;
+border-radius: 50%;
+background: radial-gradient(ellipse at center, rgba(212,84,42,0.5) 0%, rgba(139,26,26,0.15) 100%);
+box-shadow: 0 0 30px rgba(212,84,42,0.25), 0 0 60px rgba(212,84,42,0.1);
+animation: lanternSway 4s ease-in-out infinite;
+}
+.lantern-left { left: 8%; animation-delay: 0s; }
+.lantern-right { right: 8%; animation-delay: 2s; }
+.lantern-left::before, .lantern-right::before {
+content:’’; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+width:2px; height:14px; background: rgba(200,146,42,0.5);
+}
+.lantern-left::after, .lantern-right::after {
+content:’’; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+width:2px; height:14px; background: rgba(200,146,42,0.5);
+}
+
+/* Subtle grid pattern */
+.hero-pattern {
+position: absolute; inset: 0; opacity: 0.04;
+background-image:
+linear-gradient(rgba(200,146,42,1) 1px, transparent 1px),
+linear-gradient(90deg, rgba(200,146,42,1) 1px, transparent 1px);
+background-size: 60px 60px;
+}
+
+.hero-content { position:relative; z-index:2; padding: 0 24px; }
+.hero-zh {
+font-family: ‘Ma Shan Zheng’, cursive;
+font-size: clamp(3rem, 10vw, 7rem);
+color: var(–warm-gold);
+line-height: 1; margin-bottom: 12px;
+letter-spacing: 0.15em;
+animation: fadeUp 1s ease both;
+text-shadow: 0 0 40px rgba(230,184,74,0.3);
+}
+.hero-divider {
+display: flex; align-items: center; gap: 20px;
+justify-content: center; margin: 20px 0;
+animation: fadeUp 1s ease 0.2s both;
+}
+.hero-divider::before, .hero-divider::after {
+content:’’; height:1px; width:80px;
+background: linear-gradient(to right, transparent, rgba(200,146,42,0.6));
+}
+.hero-divider::after { transform: scaleX(-1); }
+.hero-divider span { color: var(–warm-gold); font-size: 0.7rem; letter-spacing: 0.3em; }
+.hero-title {
+font-family: ‘Noto Serif’, serif;
+font-size: clamp(2rem, 5vw, 3.8rem);
+font-weight: 700; color: var(–paper);
+line-height: 1.1; margin-bottom: 8px;
+animation: fadeUp 1s ease 0.15s both;
+}
+.hero-sub {
+font-family: ‘Noto Serif’, serif;
+font-size: clamp(0.95rem, 2vw, 1.2rem);
+font-style: italic; color: rgba(250,240,215,0.6);
+margin-bottom: 36px; letter-spacing: 0.03em;
+animation: fadeUp 1s ease 0.3s both;
+}
+.hero-ctas {
+display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+animation: fadeUp 1s ease 0.45s both;
+}
+.btn-red {
+padding: 14px 36px;
+background: var(–deep-red); color: var(–paper);
+border: none; font-family: ‘Lato’, sans-serif;
+font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+font-weight: 700; text-decoration: none;
+transition: background 0.3s;
+display: inline-block;
+}
+.btn-red:hover { background: var(–lantern); }
+.btn-gold-outline {
+padding: 14px 36px;
+background: transparent; color: var(–warm-gold);
+border: 1px solid rgba(200,146,42,0.5);
+font-family: ‘Lato’, sans-serif;
+font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+font-weight: 400; text-decoration: none;
+transition: all 0.3s; display: inline-block;
+}
+.btn-gold-outline:hover { border-color: var(–warm-gold); background: rgba(200,146,42,0.08); }
+
+.hero-badges {
+display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+margin-top: 56px; padding-top: 40px;
+border-top: 1px solid rgba(200,146,42,0.15);
+animation: fadeUp 1s ease 0.6s both;
+}
+.badge { text-align: center; }
+.badge-icon { font-size: 1.4rem; margin-bottom: 6px; display: block; }
+.badge-text {
+font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+color: rgba(250,240,215,0.45); font-weight: 400;
+}
+
+/* ── RED BAND ── */
+.red-band {
+background: var(–deep-red);
+padding: 16px 48px;
+display: flex; justify-content: center; gap: 52px; flex-wrap: wrap;
+border-top: 2px solid var(–gold); border-bottom: 2px solid var(–gold);
+}
+.band-item {
+font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+font-weight: 700; color: rgba(250,240,215,0.9);
+}
+
+/* ── SECTION BASICS ── */
+.section-label {
+font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+color: var(–gold); font-weight: 700; margin-bottom: 12px;
+}
+.section-title {
+font-family: ‘Noto Serif’, serif;
+font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+font-weight: 700; line-height: 1.15; color: var(–ink);
+margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(–deep-red); }
+.section-body {
+font-family: ‘Noto Serif’, serif;
+font-size: 1.1rem; line-height: 1.85;
+color: var(–muted); max-width: 520px;
+}
+
+/* ── STORY ── */
+.story-wrap {
+background: var(–cream);
+padding: 100px 48px;
+}
+.story-inner {
+max-width: 1160px; margin: 0 auto;
+display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.story-visual {
+position: relative;
+}
+.story-box {
+width: 100%; aspect-ratio: 1;
+background: linear-gradient(135deg, #2E0E00 0%, #5A2010 50%, #8B1A1A 100%);
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Ma Shan Zheng’, cursive;
+font-size: 7rem; color: rgba(200,146,42,0.25);
+letter-spacing: 0.1em;
+}
+.story-box::before {
+content:’’; position:absolute;
+top: 16px; left: 16px; right: -16px; bottom: -16px;
+border: 2px solid rgba(200,146,42,0.2);
+z-index: -1;
+}
+.story-tag {
+position: absolute; bottom: -24px; right: -24px;
+background: var(–deep-red); color: var(–paper);
+padding: 20px 28px; text-align: center;
+}
+.story-tag-num {
+font-family: ‘Noto Serif’, serif;
+font-size: 2rem; font-weight: 700; line-height: 1;
+display: block;
+}
+.story-tag-label {
+font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+opacity: 0.8;
+}
+.story-quote {
+margin-top: 36px; padding: 24px 28px;
+border-left: 3px solid var(–deep-red);
+background: rgba(139,26,26,0.05);
+}
+.story-quote p {
+font-family: ‘Noto Serif’, serif;
+font-style: italic; font-size: 1.05rem;
+line-height: 1.7; color: var(–muted);
+}
+.story-quote cite {
+display: block; margin-top: 10px;
+font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+color: var(–gold); font-style: normal; font-weight: 700;
+}
+
+/* ── MENU ── */
+.menu-wrap {
+background: var(–ink); padding: 100px 48px;
+}
+.menu-inner { max-width: 1160px; margin: 0 auto; }
+.menu-header { text-align: center; margin-bottom: 60px; }
+.menu-header .section-title { color: var(–paper); }
+.menu-header .section-body { color: rgba(250,240,215,0.55); margin: 0 auto; text-align: center; }
+.menu-tabs {
+display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
+margin-bottom: 48px;
+}
+.tab {
+padding: 10px 24px;
+background: transparent; color: rgba(250,240,215,0.45);
+border: 1px solid rgba(250,240,215,0.1);
+font-family: ‘Lato’, sans-serif;
+font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+cursor: pointer; transition: all 0.25s;
+}
+.tab:hover, .tab.active {
+background: var(–deep-red); color: var(–paper);
+border-color: var(–deep-red);
+}
+.menu-grid {
+display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+}
+.menu-item {
+background: rgba(255,255,255,0.03);
+padding: 28px 32px;
+display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+border-bottom: 1px solid rgba(255,255,255,0.05);
+transition: background 0.2s;
+}
+.menu-item:hover { background: rgba(255,255,255,0.06); }
+.item-info { flex: 1; }
+.item-name {
+font-family: ‘Noto Serif’, serif;
+font-size: 1.05rem; color: var(–paper); margin-bottom: 5px;
+}
+.item-desc {
+font-size: 0.82rem; color: rgba(250,240,215,0.4); line-height: 1.5;
+}
+.item-price {
+font-family: ‘Noto Serif’, serif;
+font-size: 1rem; color: var(–warm-gold);
+font-weight: 600; white-space: nowrap;
+}
+.menu-cta { text-align: center; margin-top: 48px; }
+.menu-note {
+font-family: ‘Noto Serif’, serif;
+font-style: italic; font-size: 1rem;
+color: rgba(250,240,215,0.3); margin-top: 24px;
+}
+
+/* ── WHY US ── */
+.why-wrap { background: var(–tan); padding: 100px 48px; }
+.why-inner { max-width: 1160px; margin: 0 auto; }
+.why-grid {
+display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 56px;
+}
+.why-card {
+background: var(–paper); padding: 44px 32px;
+text-align: center; position: relative; overflow: hidden;
+transition: transform 0.3s;
+}
+.why-card:hover { transform: translateY(-4px); }
+.why-card::after {
+content:’’; position:absolute; bottom:0; left:0; right:0;
+height:3px; background: var(–deep-red);
+transform: scaleX(0); transform-origin: left;
+transition: transform 0.3s;
+}
+.why-card:hover::after { transform: scaleX(1); }
+.why-icon { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+.why-title {
+font-family: ‘Noto Serif’, serif;
+font-size: 1.1rem; font-weight: 700;
+color: var(–ink); margin-bottom: 12px;
+}
+.why-body {
+font-size: 0.88rem; line-height: 1.7;
+color: var(–muted);
+}
+
+/* ── HOURS / ORDER ── */
+.cta-wrap {
+background: var(–deep-red); padding: 100px 48px; text-align: center;
+position: relative; overflow: hidden;
+}
+.cta-wrap::before {
+content:’’; position:absolute; inset:0;
+background: radial-gradient(ellipse at center top, rgba(255,255,255,0.06) 0%, transparent 60%);
+}
+.cta-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-wrap .section-label { color: rgba(250,240,215,0.6); }
+.cta-wrap .section-title { color: var(–paper); }
+.cta-body {
+font-family: ‘Noto Serif’, serif;
+font-style: italic; font-size: 1.15rem;
+color: rgba(250,240,215,0.7); line-height: 1.7;
+margin: 20px 0 40px;
+}
+.cta-phone {
+display: block; font-family: ‘Noto Serif’, serif;
+font-size: 2.6rem; font-weight: 700;
+color: var(–warm-gold); letter-spacing: 0.04em;
+text-decoration: none; margin-bottom: 36px;
+transition: color 0.3s;
+}
+.cta-phone:hover { color: #fff; }
+.btn-white {
+padding: 14px 40px;
+background: var(–paper); color: var(–deep-red);
+border: none; font-family: ‘Lato’, sans-serif;
+font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+font-weight: 700; text-decoration: none; display: inline-block;
+transition: background 0.3s;
+}
+.btn-white:hover { background: var(–cream); }
+.hours-grid {
+display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+margin-top: 56px; padding-top: 40px;
+border-top: 1px solid rgba(255,255,255,0.15);
+}
+.hg { text-align: center; }
+.hg-days {
+font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: rgba(250,240,215,0.55); font-weight: 700; margin-bottom: 6px;
+}
+.hg-time {
+font-family: ‘Noto Serif’, serif;
+font-size: 1.05rem; color: var(–paper);
+}
+
+/* ── FOOTER ── */
+footer {
+background: var(–ink); padding: 60px 48px 36px;
+border-top: 2px solid var(–deep-red);
+}
+.footer-inner {
+max-width: 1160px; margin: 0 auto;
+display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 60px;
+margin-bottom: 48px;
+}
+.footer-zh {
+font-family: ‘Ma Shan Zheng’, cursive;
+font-size: 2rem; color: var(–warm-gold);
+letter-spacing: 0.1em; margin-bottom: 4px;
+}
+.footer-en {
+font-family: ‘Noto Serif’, serif;
+font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: rgba(250,240,215,0.35); margin-bottom: 20px;
+}
+.footer-about {
+font-family: ‘Noto Serif’, serif;
+font-style: italic; font-size: 1rem; line-height: 1.75;
+color: rgba(250,240,215,0.4);
+}
+.footer-col-title {
+font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+color: var(–gold); font-weight: 700; margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li {
+font-family: ‘Noto Serif’, serif;
+font-size: 0.95rem; color: rgba(250,240,215,0.45);
+padding: 4px 0; line-height: 1.5;
+}
+.footer-bottom {
+max-width: 1160px; margin: 0 auto;
+display: flex; justify-content: space-between; align-items: center;
+padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07);
+font-size: 0.62rem; letter-spacing: 0.08em;
+color: rgba(250,240,215,0.2);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity:0; transform:translateY(22px); }
+to   { opacity:1; transform:translateY(0); }
+}
+@keyframes lanternSway {
+0%, 100% { transform: rotate(-3deg); }
+50%       { transform: rotate(3deg); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+nav { padding: 16px 20px; }
+.nav-links { display: none; }
+.story-inner { grid-template-columns: 1fr; gap: 48px; }
+.menu-grid { grid-template-columns: 1fr; }
+.why-grid { grid-template-columns: 1fr 1fr; }
+.footer-inner { grid-template-columns: 1fr; gap: 32px; }
+section, .story-wrap, .menu-wrap, .why-wrap, .cta-wrap { padding: 70px 24px; }
+.red-band { gap: 20px; padding: 14px 20px; }
+.hero-badges { gap: 20px; }
+.lantern-left { left: 2%; }
+.lantern-right { right: 2%; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-zh">上海客栈</span>
+    <span class="nav-logo-en">Shanghai Inn · Beatrice, NE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#order" class="nav-order">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="lantern-left"></div>
+  <div class="lantern-right"></div>
+  <div class="hero-content">
+    <div class="hero-zh">上海客栈</div>
+    <div class="hero-divider"><span>✦ &nbsp; ✦ &nbsp; ✦</span></div>
+    <h1 class="hero-title">Shanghai Inn</h1>
+    <p class="hero-sub">Authentic Chinese Cuisine · Fresh Made Daily · Beatrice, Nebraska</p>
+    <div class="hero-ctas">
+      <a href="#order" class="btn-red">Order Online</a>
+      <a href="#menu" class="btn-gold-outline">View Menu</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <span class="badge-icon">🥢</span>
+        <span class="badge-text">Dine-In</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🥡</span>
+        <span class="badge-text">Takeout</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🚗</span>
+        <span class="badge-text">Delivery</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🎉</span>
+        <span class="badge-text">Group Dining</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED BAND -->
+
+<div class="red-band">
+  <span class="band-item">✦ &nbsp; Everything Made Fresh to Order</span>
+  <span class="band-item">✦ &nbsp; 26+ Years in Beatrice</span>
+  <span class="band-item">✦ &nbsp; Dine-In · Takeout · Delivery</span>
+  <span class="band-item">✦ &nbsp; Best Crab Rangoon in Town</span>
+</div>
+
+<!-- STORY -->
+
+<section id="story" class="story-wrap">
+  <div class="story-inner">
+    <div class="story-visual">
+      <div class="story-box">上海</div>
+      <div class="story-tag">
+        <span class="story-tag-num">26+</span>
+        <span class="story-tag-label">Years in Beatrice</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A New Beginning, <em>A New Hope</em></h2>
+      <p class="section-body">
+        For over 26 years, Shanghai Inn has been a beloved part of Beatrice. Under new ownership, we've kept everything you love — the fresh ingredients, generous portions, and friendly faces — while adding exciting new dishes and even better flavors.
+      </p>
+      <p class="section-body" style="margin-top: 18px;">
+        From the hand-painted artwork on our walls to the homemade sauces in our kitchen, every detail reflects our pride and love for this community. We cook every dish fresh to order, every single time.
+      </p>
+      <div class="story-quote">
+        <p>"We have spent every sunrise and sunset with the Beatrice people for 26 years. Good morning, Beatrice — we are always here."</p>
+        <cite>— Shanghai Inn, New Ownership</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="menu-wrap">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title" style="color:var(--paper);">Fan Favorites & <em style="color:var(--warm-gold);">House Signatures</em></h2>
+      <p class="section-body">Every dish made fresh to order. No shortcuts — just real Chinese cooking.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">General Tso's Chicken</div>
+          <div class="item-desc">Crispy chicken in our signature sweet & tangy sauce. A crowd favorite.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Orange Chicken</div>
+          <div class="item-desc">Huge portions — guests regularly take half home. House-made orange glaze.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Crab Rangoon</div>
+          <div class="item-desc">"Best crab rangoon ever" — made fresh in-house, not frozen.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Hot & Sour Soup</div>
+          <div class="item-desc">Rich, bold broth. A Beatrice staple. Ask any regular — it's the one.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">House Egg Rolls</div>
+          <div class="item-desc">Freshly made in-house. Crispy, hot, and stuffed.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Garlic Shrimp</div>
+          <div class="item-desc">Server's favorite and highly recommended. Fragrant garlic butter sauce.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Szechuan Beef</div>
+          <div class="item-desc">Bold, spicy, and packed with flavor. Not for the faint of heart.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Chicken Lo Mein</div>
+          <div class="item-desc">Classic comfort. Tossed noodles with fresh vegetables and tender chicken.</div>
+        </div>
+        <div class="item-price">Market</div>
+      </div>
+    </div>
+    <div class="menu-cta">
+      <a href="#order" class="btn-red">Order Online Now</a>
+      <p class="menu-note">Full menu available online · Special requests happily fulfilled</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+
+<section id="why" class="why-wrap">
+  <div class="why-inner">
+    <p class="section-label">Why Shanghai Inn</p>
+    <h2 class="section-title">The Difference Is <em>In Every Dish</em></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">👨‍🍳</span>
+        <div class="why-title">Fresh Made to Order</div>
+        <p class="why-body">We don't reheat. Everything is cooked fresh the moment you order — from sauces to sides.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🍜</span>
+        <div class="why-title">Generous Portions</div>
+        <p class="why-body">You'll almost always leave with a box. Our portions are famous in Beatrice — come hungry.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🎨</span>
+        <div class="why-title">A Labor of Love</div>
+        <p class="why-body">From hand-painted wall art to homemade sauces, every detail reflects our care for this community.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">💰</span>
+        <div class="why-title">Always Affordable</div>
+        <p class="why-body">Top-quality Chinese food at prices that make sense. Great value every visit, every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / HOURS CTA -->
+
+<section id="order" class="cta-wrap">
+  <div class="cta-inner">
+    <p class="section-label">Come Dine With Us</p>
+    <h2 class="section-title">Order <em style="color:var(--warm-gold);">Today</em></h2>
+    <p class="cta-body">Call ahead for takeout, order online for delivery, or just walk in. We're always happy to see you.</p>
+    <a href="tel:4022303188" class="cta-phone">(402) 230-3188</a>
+    <a href="https://www.shanghai810.com" target="_blank" class="btn-white">Order Online at shanghai810.com</a>
+    <div class="hours-grid">
+      <div class="hg">
+        <div class="hg-days">Monday</div>
+        <div class="hg-time">Closed</div>
+      </div>
+      <div class="hg">
+        <div class="hg-days">Tuesday</div>
+        <div class="hg-time">Closed</div>
+      </div>
+      <div class="hg">
+        <div class="hg-days">Wed – Fri</div>
+        <div class="hg-time">11 AM – 2 PM · 4 – 9 PM</div>
+      </div>
+      <div class="hg">
+        <div class="hg-days">Sat – Sun</div>
+        <div class="hg-time">11 AM – 9 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-zh">上海客栈</div>
+      <div class="footer-en">Shanghai Inn · Beatrice, Nebraska</div>
+      <p class="footer-about">"We have spent every sunrise and sunset with the Beatrice people for 26 years. We are always here."</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Find Us</div>
+      <ul>
+        <li>810 Court Street</li>
+        <li>Beatrice, NE 68310</li>
+        <li style="margin-top:10px;">(402) 230-3188</li>
+        <li>shanghai810.com</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <ul>
+        <li>Wed–Fri: 11am–2pm, 4–9pm</li>
+        <li>Sat–Sun: 11am–9pm</li>
+        <li style="opacity:0.4; margin-top:8px;">Mon & Tue: Closed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shanghai Inn · Beatrice, NE · All rights reserved.</span>
+    <span>810 Court St · (402) 230-3188</span>
+  </div>
+</footer>
+
+</body>
+</html>
